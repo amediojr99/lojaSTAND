@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAND | Jogos Digitais</title>
+  <!-- Ícone da aba do navegador (Favicon com a Arara-Vermelha STAND) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141416'/%3E%3Cpath d='M18 38 L8 60 L15 60 L23 41 Z' fill='%231D4ED8'/%3E%3Cpath d='M22 39 L14 62 L20 62 L27 41 Z' fill='%23D92B2B'/%3E%3Cpath d='M24 12 C34 12, 42 20, 40 33 C39 40, 32 45, 22 45 C18 45, 16 41, 18 35 C20 27, 18 12, 24 12 Z' fill='%23D92B2B'/%3E%3Cpath d='M23 24 C31 24, 36 29, 34 37 L21 41 C20 35, 20 28, 23 24 Z' fill='%23F59E0B'/%3E%3Cpath d='M22 31 C28 31, 32 34, 31 40 L19 43 C19 38, 20 34, 22 31 Z' fill='%231D4ED8'/%3E%3Cpath d='M23 12 C23 6, 33 5, 38 11 C41 14, 41 19, 38 22 L25 22 Z' fill='%23D92B2B'/%3E%3Cpath d='M29 11 C34 11, 38 13, 38 17 C38 19, 34 20, 30 19 C28 18, 27 13, 29 11 Z' fill='%23F4F4F5'/%3E%3Ccircle cx='32.5' cy='14.5' r='1.6' fill='%230B0B0C'/%3E%3Cpath d='M38 12 C45 12, 48 16, 46 21 C44 19, 41 18, 38 18 Z' fill='%23E4E4E7'/%3E%3Cpath d='M38 18 L44 19 C43 22, 40 23, 37 21 Z' fill='%2318181B'/%3E%3C/svg%3E" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            matte: {
+              bg: '#0B0B0C',
+              surface: '#141416',
+              elevated: '#1C1C1F',
+              border: '#242426',
+            },
+            macaw: {
+              red: '#D92B2B',
+              redHover: '#B91C1C',
+              gold: '#F59E0B',
+              cobalt: '#1D4ED8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Barra de rolagem discreta em preto fosco */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242426;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3A3A3E;
+    }
+  </style>
+</head>
+<body class="bg-matte-bg text-zinc-100 font-sans antialiased selection:bg-macaw-red selection:text-white overflow-x-hidden">
+
+  <!-- =========================================================
+       1. CABEÇALHO MINIMALISTA COM ARARA-VERMELHA CHAPADA + STAND
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-matte-bg/95 backdrop-blur-md border-b border-matte-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Logotipo STAND + Arara-Vermelha em Desenho Chapado -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-matte-surface border border-matte-border flex items-center justify-center p-1.5 transition-colors group-hover:border-zinc-600">
+          <!-- Ilustração Vetorial Chapada (Flat Design) de Arara-Vermelha -->
+          <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Símbolo Arara-Vermelha STAND">
+            <path d="M18 38 L8 60 L15 60 L23 41 Z" fill="#1D4ED8" />
+            <path d="M22 39 L14 62 L20 62 L27 41 Z" fill="#D92B2B" />
+            <path d="M24 12 C34 12, 42 20, 40 33 C39 40, 32 45, 22 45 C18 45, 16 41, 18 35 C20 27, 18 12, 24 12 Z" fill="#D92B2B" />
+            <path d="M23 24 C31 24, 36 29, 34 37 L21 41 C20 35, 20 28, 23 24 Z" fill="#F59E0B" />
+            <path d="M22 31 C28 31, 32 34, 31 40 L19 43 C19 38, 20 34, 22 31 Z" fill="#1D4ED8" />
+            <path d="M23 12 C23 6, 33 5, 38 11 C41 14, 41 19, 38 22 L25 22 Z" fill="#D92B2B" />
+            <path d="M29 11 C34 11, 38 13, 38 17 C38 19, 34 20, 30 19 C28 18, 27 13, 29 11 Z" fill="#F4F4F5" />
+            <circle cx="32.5" cy="14.5" r="1.6" fill="#0B0B0C" />
+            <path d="M38 12 C45 12, 48 16, 46 21 C44 19, 41 18, 38 18 Z" fill="#E4E4E7" />
+            <path d="M38 18 L44 19 C43 22, 40 23, 37 21 Z" fill="#18181B" />
+          </svg>
+        </div>
+
+        <span class="text-xl font-black tracking-tight text-white">STAND</span>
+      </a>
+
+      <!-- Navegação Simples -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#destaques" class="text-white transition-colors">Loja</a>
+        <a href="#catalogo" class="hover:text-white transition-colors">Lançamentos</a>
+        <a href="#rodape" class="hover:text-white transition-colors">Sobre</a>
+        <button id="adminNavBtn" onclick="openAdminModal()" class="hidden hover:text-white transition-colors cursor-pointer items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-macaw-red"></span>
+          Painel
+        </button>
+      </nav>
+
+      <!-- Busca e Botão do Carrinho -->
+      <div class="flex items-center gap-3 flex-1 md:flex-initial justify-end max-w-xs sm:max-w-sm">
+        <div class="relative w-full sm:w-56">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar jogos..."
+            aria-label="Buscar jogos"
+            class="w-full bg-matte-surface border border-matte-border focus:border-zinc-500 rounded-xl pl-10 pr-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-colors"
+          />
+        </div>
+
+        <button
+          id="openCartBtn"
+          aria-label="Abrir carrinho"
+          class="flex items-center gap-2 bg-matte-surface hover:bg-matte-elevated border border-matte-border px-3.5 py-2 rounded-xl text-sm font-semibold text-zinc-100 transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+          </svg>
+          <span class="hidden sm:inline">Carrinho</span>
+          <span id="cartCount" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 text-xs font-bold rounded-full bg-macaw-red text-white">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <!-- =========================================================
+         2. BANNER CARROSSEL DE DESTAQUES (SLIDES PASSANDO)
+         ========================================================= -->
+    <section id="destaques" aria-label="Jogos em destaque">
+      <div class="relative rounded-none overflow-hidden bg-matte-surface border border-matte-border">
+        
+        <!-- Container dos Slides com imagem limpa em cima e informações abaixo -->
+        <div id="carouselTrack" class="relative w-full">
+          <!-- Slides injetados pelo JS -->
+        </div>
+
+        <!-- Setas de Navegação Anterior / Próximo centralizadas na altura da imagem -->
+        <button
+          id="prevSlideBtn"
+          aria-label="Slide anterior"
+          class="absolute left-4 top-[28%] sm:top-[34%] -translate-y-1/2 z-20 w-10 h-10 rounded-xl bg-matte-bg/85 hover:bg-matte-bg border border-matte-border text-zinc-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button
+          id="nextSlideBtn"
+          aria-label="Próximo slide"
+          class="absolute right-4 top-[28%] sm:top-[34%] -translate-y-1/2 z-20 w-10 h-10 rounded-xl bg-matte-bg/85 hover:bg-matte-bg border border-matte-border text-zinc-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Barras Indicadoras Inferiores -->
+        <div id="carouselIndicators" class="flex items-center justify-center gap-2 py-3 bg-matte-bg border-t border-matte-border">
+          <!-- Indicadores gerados pelo JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. VITRINE DE JOGOS LOGO ABAIXO DO BANNER
+         ========================================================= -->
+    <section id="catalogo" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Explorar Catálogo</h2>
+          <p class="text-sm text-zinc-400 mt-0.5">Jogos digitais para Windows com download direto.</p>
+        </div>
+
+        <!-- Filtros minimalistas por gênero -->
+        <div id="genreFilters" class="flex flex-wrap items-center gap-2">
+          <button data-genre="todos" class="genre-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-matte-bg transition-colors cursor-pointer">
+            Todos
+          </button>
+          <button data-genre="Ação" class="genre-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-matte-surface text-zinc-400 hover:text-white border border-matte-border transition-colors cursor-pointer">
+            Ação
+          </button>
+          <button data-genre="Puzzle" class="genre-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-matte-surface text-zinc-400 hover:text-white border border-matte-border transition-colors cursor-pointer">
+            Puzzle
+          </button>
+          <button data-genre="Corrida" class="genre-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-matte-surface text-zinc-400 hover:text-white border border-matte-border transition-colors cursor-pointer">
+            Corrida
+          </button>
+          <button data-genre="Aventura" class="genre-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-matte-surface text-zinc-400 hover:text-white border border-matte-border transition-colors cursor-pointer">
+            Aventura
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade Limpa de Cards -->
+      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Cards injetados pelo JS -->
+      </div>
+
+      <!-- Estado vazio na busca -->
+      <div id="emptyMessage" class="hidden py-14 text-center rounded-2xl bg-matte-surface border border-matte-border">
+        <p class="text-zinc-300 font-semibold">Nenhum jogo encontrado.</p>
+        <p class="text-zinc-500 text-sm mt-1">Tente buscar por outro título ou limpar o filtro.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       RODAPÉ MINIMALISTA
+       ========================================================= -->
+  <footer id="rodape" class="mt-20 border-t border-matte-border bg-matte-bg py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2.5">
+        <span class="font-bold text-zinc-200">STAND</span>
+        <span>•</span>
+        <span>Plataforma de Jogos Digitais</span>
+      </div>
+      <p>© 2026 STAND. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DE PREVIEW RÁPIDO DO JOGO
+       ========================================================= -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+    <div class="relative w-full max-w-2xl rounded-none bg-matte-surface border border-matte-border overflow-hidden shadow-2xl">
+      <button
+        onclick="closeModal()"
+        aria-label="Fechar janela"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-xl bg-matte-bg/90 border border-matte-border text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE CHECKOUT / PAGAMENTO PIX
+       ========================================================= -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xs overflow-y-auto">
+    <div class="relative w-full max-w-xl rounded-none bg-matte-surface border border-matte-border overflow-hidden shadow-2xl my-auto">
+      <div class="px-6 py-4 border-b border-matte-border bg-matte-bg flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-macaw-red"></span>
+          <h3 class="text-base font-bold text-white">Pagamento via Pix • STAND</h3>
+        </div>
+        <button
+          onclick="closeCheckoutModal()"
+          aria-label="Fechar checkout"
+          class="w-8 h-8 rounded-lg bg-matte-elevated text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="checkoutModalBody" class="p-6">
+        <!-- Conteúdo do checkout injetado pelo JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DO PAINEL DE VENDAS E RELATÓRIOS (ADMIN)
+       ========================================================= -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xs overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-none bg-matte-surface border border-matte-border overflow-hidden shadow-2xl my-auto">
+      <div class="px-6 py-4 border-b border-matte-border bg-matte-bg flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-macaw-red"></span>
+          <h3 class="text-base font-bold text-white">Painel de Vendas & Métricas • STAND</h3>
+        </div>
+        <button
+          onclick="closeAdminModal()"
+          aria-label="Fechar painel"
+          class="w-8 h-8 rounded-lg bg-matte-elevated text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="adminModalBody" class="p-6 max-h-[80vh] overflow-y-auto">
+        <!-- Conteúdo do painel injetado pelo JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GAVETA LATERAL DO CARRINHO (SLIDE-OVER)
+       ========================================================= -->
+  <div id="cartBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs">
+    <aside
+      id="cartPanel"
+      class="fixed top-0 right-0 h-full w-full max-w-md bg-matte-surface border-l border-matte-border flex flex-col justify-between transform translate-x-full transition-transform duration-300"
+    >
+      <div class="px-6 py-5 border-b border-matte-border flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Carrinho</h3>
+        <button
+          id="closeCartBtn"
+          aria-label="Fechar carrinho"
+          class="w-8 h-8 rounded-lg bg-matte-elevated text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cartItemsList" class="flex-1 overflow-y-auto p-6"></div>
+
+      <div id="cartFooterArea" class="p-6 border-t border-matte-border bg-matte-bg"></div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT COMPLETO E FUNCIONAL
+       ========================================================= -->
+  <script>
+    const GAMES = [
+      {
+        id: 'arara-flight',
+        title: 'Civil Conflict Zombie 3',
+        tagline: 'Lute contra zumbis em um mundo em chamas.',
+        description: 'Uma jornada atmosférica de exploração aérea por florestas densas, falésias de pedra e templos esquecidos ao entardecer.',
+        genre: 'Aventura/Ação',
+        platform: 'Windows',
+        price: 39.90,
+        featured: false,
+        bannerImage: 'img/image1.webp',
+        cardImage: 'img/image1.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/civil_conflict_zombie_3.zip',
+        artStyle: 'canyon'
+      },
+      {
+        id: 'neon-drone-racer',
+        title: 'Psy',
+        tagline: 'Resolva mistérios e conflitos como um aluno do Ensino Medio.',
+        description: 'Domine curvas fechadas, túneis de vento e circuitos cronometrados com física precisa para controle ou teclado.',
+        genre: 'Puzzle',
+        platform: 'Windows',
+        price: 34.90,
+        featured: true,
+        bannerImage: 'img/image2.webp',
+        cardImage: 'img/image2.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/psy.zip',
+        artStyle: 'racer'
+      },
+      {
+        id: 'the-cube',
+        title: 'Fly Simulator',
+        tagline: 'Teste suas habilidades de vôo com esse simulador leve e pratico.',
+        description: 'Voe por cidades inteiras a partir do seu PC, neste jogo voce pode escolher os mais variados modelos de aviões existentes adquirindo conhecimento e experiência na área da aviação.',
+        genre: 'Simulador',
+        platform: 'Windows',
+        price: 24.90,
+        featured: true,
+        bannerImage: 'img/image3.webp',
+        cardImage: 'img/image3.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/fly_simulator.zip',
+        artStyle: 'cube'
+      },
+      {
+        id: 'iron-sector',
+        title: 'Midnight Horror',
+        tagline: 'Combate tático em instalações subterrâneas isoladas.',
+        description: 'Avance por corredores escuros, gerencie recursos escassos e enfrente sentinelas mecânicas em ritmo intenso.',
+        genre: 'Ação',
+        platform: 'Windows',
+        price: 29.90,
+        featured: true,
+        bannerImage: 'img/image5.webp',
+        cardImage: 'img/image5.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/midnight_horror.zip',
+        artStyle: 'action'
+      },
+      {
+        id: 'monolith-echo',
+        title: 'AstroLost',
+        tagline: 'Decifre sinais sonoros em um observatório abandonado.',
+        description: 'Um jogo de investigação e lógica ambiental focado em observação, acústica e arquitetura brutalista.',
+        genre: 'Puzzle',
+        platform: 'Windows',
+        price: 22.90,
+        featured: true,
+        bannerImage: 'img/image6.webp',
+        cardImage: 'img/image6.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/astrolost.zip',
+        artStyle: 'monolith'
+      },
+      {
+        id: 'asphalt-night',
+        title: 'BADASS RACE',
+        tagline: 'Direção arcade pelas rodovias costeiras sob chuva.',
+        description: 'Pistas longas, tráfego dinâmico e trilha sonora instrumental em uma experiência direta de corrida arcade.',
+        genre: 'Corrida',
+        platform: 'Windows',
+        price: 27.90,
+        featured: false,
+        bannerImage: 'img/image7.webp',
+        cardImage: 'img/image7.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/badass_race.zip',
+        artStyle: 'road'
+      },
+      {
+        id: 'crimson-blade',
+        title: 'mic mic ploc',
+        tagline: 'Duelos precisos de espada com foco em reflexo e postura.',
+        description: 'Enfrente guardiões em arenas fechadas onde cada bloqueio e contra-ataque decide o desfecho do combate.',
+        genre: 'Ação',
+        platform: 'Windows',
+        price: 44.90,
+        featured: true,
+        bannerImage: 'img/image8.webp',
+        cardImage: 'img/image8.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/mic_mic_ploc.zip',
+        artStyle: 'blade'
+      },
+      {
+        id: 'terra-oculta',
+        title: 'pixi',
+        tagline: 'Cartografe ilhas vulcânicas desconhecidas passo a passo.',
+        description: 'Sobrevivência leve e exploração em mundo semiaberto com ciclo climático realista e visual editorial chapado.',
+        genre: 'Aventura',
+        platform: 'Windows',
+        price: 36.90,
+        featured: false,
+        bannerImage: 'img/image9.webp',
+        cardImage: 'img/image9.webp',
+        downloadUrl: 'https://SEU-LINK-AQUI.com/pixi.zip',
+        artStyle: 'island'
+      }
+    ];
+
+    // Estado da interface
+    let activeSlide = 0;
+    let slideInterval = null;
+    let selectedGenre = 'todos';
+    let searchQuery = '';
+    let cart = [];
+    let lastPurchasedGames = [];
+    let verificadorPix = null;
+    let isAdminAuthenticated = false;
+    const ADMIN_PIN = '1234'; // Altere aqui sua senha do painel
+
+    // Carrega histórico de vendas salvo no navegador (ou inicia com dados de exemplo)
+    function getSalesHistory() {
+      const saved = localStorage.getItem('stand_sales_history');
+      if (saved) return JSON.parse(saved);
+      const initialSales = [
+        {
+          id: 'PED-1001',
+          date: '01/12/2026 11:20',
+          buyer: 'cliente1@email.com',
+          items: [
+            { title: 'Midnight Horror', genre: 'Ação', price: 29.90, qty: 1 },
+            { title: 'BADASS RACE', genre: 'Corrida', price: 27.90, qty: 1 }
+          ],
+          total: 57.80
+        },
+        {
+          id: 'PED-1002',
+          date: '01/12/2026 13:45',
+          buyer: 'gamer.br@email.com',
+          items: [
+            { title: 'Psy', genre: 'Puzzle', price: 34.90, qty: 1 }
+          ],
+          total: 34.90
+        }
+      ];
+      localStorage.setItem('stand_sales_history', JSON.stringify(initialSales));
+      return initialSales;
+    }
+
+    function recordSale(buyerEmail, purchasedCart) {
+      const history = getSalesHistory();
+      const items = purchasedCart.map(item => {
+        const g = GAMES.find(game => game.id === item.id);
+        return {
+          title: g.title,
+          genre: g.genre,
+          price: g.price,
+          qty: item.qty
+        };
+      });
+      const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      history.unshift({
+        id: 'PED-' + Math.floor(1000 + Math.random() * 9000),
+        date: dateStr,
+        buyer: buyerEmail || 'Cliente Pix',
+        items,
+        total
+      });
+
+      localStorage.setItem('stand_sales_history', JSON.stringify(history));
+    }
+
+    const featuredGames = GAMES.filter(g => g.featured);
+
+    function formatPrice(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderGameMedia(imagePath, title, artStyle, isBanner = false) {
+      const safeTitle = String(title || '').replace(/"/g, '&quot;');
+      const fitClass = 'object-cover object-center';
+      const imgTag = imagePath
+        ? `<img src="${imagePath}" alt="${safeTitle}" class="absolute inset-0 w-full h-full ${fitClass}" onerror="this.remove()" />`
+        : '';
+
+      return `
+        <div class="relative w-full h-full bg-matte-bg">
+          <div class="w-full h-full">
+            ${renderEditorialArt(artStyle, isBanner)}
+          </div>
+          ${imgTag}
+        </div>
+      `;
+    }
+
+    function renderEditorialArt(style, isBanner = false) {
+      const vb = isBanner ? '0 0 1200 460' : '0 0 400 240';
+
+      if (style === 'canyon') {
+        return `<svg viewBox="${vb}" class="w-full h-full object-cover"><rect width="1200" height="460" fill="#121113"/><circle cx="880" cy="150" r="85" fill="#D92B2B"/></svg>`;
+      }
+      if (style === 'racer') {
+        return `<svg viewBox="${vb}" class="w-full h-full object-cover"><rect width="1200" height="460" fill="#101114"/><polygon points="155,145 200,125 245,145 200,160" fill="#D92B2B"/></svg>`;
+      }
+      if (style === 'cube') {
+        return `<svg viewBox="${vb}" class="w-full h-full object-cover"><rect width="1200" height="460" fill="#0F1012"/><rect x="160" y="80" width="80" height="80" fill="#D92B2B"/></svg>`;
+      }
+      return `<svg viewBox="${vb}" class="w-full h-full object-cover"><rect width="1200" height="460" fill="#111113"/><circle cx="200" cy="120" r="40" fill="#D92B2B"/></svg>`;
+    }
+
+    // =========================================================
+    // LÓGICA DO CARROSSEL DO BANNER PRINCIPAL
+    // =========================================================
+    function renderCarousel() {
+      const track = document.getElementById('carouselTrack');
+      const indicators = document.getElementById('carouselIndicators');
+
+      track.innerHTML = featuredGames.map((game, index) => `
+        <div class="${index === activeSlide ? 'block' : 'hidden'}">
+          <div class="relative w-full aspect-[1920/820] bg-matte-bg overflow-hidden">
+            ${renderGameMedia(game.bannerImage, game.title, game.artStyle, true)}
+          </div>
+
+          <div class="p-6 sm:px-8 sm:py-6 bg-matte-surface border-t border-matte-border flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-macaw-red text-white">
+                  Destaque
+                </span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-matte-elevated text-zinc-300 border border-matte-border">
+                  ${game.genre} • ${game.platform}
+                </span>
+              </div>
+
+              <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                ${game.title}
+              </h1>
+
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                ${game.tagline}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 shrink-0">
+              <span class="text-2xl font-extrabold text-white">
+                ${formatPrice(game.price)}
+              </span>
+
+              <button
+                onclick="addToCart('${game.id}')"
+                class="px-5 py-3 rounded-xl bg-macaw-red hover:bg-macaw-redHover text-white font-bold text-sm transition-colors cursor-pointer"
+              >
+                Adicionar ao Carrinho
+              </button>
+
+              <button
+                onclick="openModal('${game.id}')"
+                class="px-4 py-3 rounded-xl bg-matte-elevated hover:bg-zinc-800 border border-matte-border text-zinc-200 font-semibold text-sm transition-colors cursor-pointer"
+              >
+                Detalhes
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      indicators.innerHTML = featuredGames.map((_, index) => `
+        <button
+          onclick="goToSlide(${index})"
+          aria-label="Ir para o slide ${index + 1}"
+          class="h-1.5 rounded-full transition-all cursor-pointer ${index === activeSlide ? 'w-8 bg-macaw-red' : 'w-3 bg-zinc-600 hover:bg-zinc-400'}"
+        ></button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      activeSlide = (activeSlide + 1) % featuredGames.length;
+      renderCarousel();
+    }
+
+    function prevSlide() {
+      activeSlide = (activeSlide - 1 + featuredGames.length) % featuredGames.length;
+      renderCarousel();
+    }
+
+    function goToSlide(index) {
+      activeSlide = index;
+      renderCarousel();
+      restartAutoSlide();
+    }
+
+    function restartAutoSlide() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    // =========================================================
+    // RENDERIZAÇÃO DA GRADE DE JOGOS ABAIXO DO BANNER
+    // =========================================================
+    function renderGamesGrid() {
+      const grid = document.getElementById('gamesGrid');
+      const emptyMsg = document.getElementById('emptyMessage');
+
+      const filtered = GAMES.filter(game => {
+        const matchGenre = selectedGenre === 'todos' || game.genre.includes(selectedGenre);
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || game.title.toLowerCase().includes(q) || game.genre.toLowerCase().includes(q);
+        return matchGenre && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+      grid.innerHTML = filtered.map(game => `
+        <article class="group flex flex-col justify-between rounded-none bg-matte-surface border border-matte-border hover:border-zinc-600 overflow-hidden transition-colors">
+          <div>
+            <div onclick="openModal('${game.id}')" class="aspect-video w-full overflow-hidden bg-matte-bg cursor-pointer relative">
+              <div class="w-full h-full group-hover:scale-[1.03] transition-transform duration-300">
+                ${renderGameMedia(game.cardImage, game.title, game.artStyle, false)}
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-matte-bg/90 text-zinc-200 border border-matte-border">
+                ${game.genre}
+              </span>
+            </div>
+
+            <div class="p-4">
+              <span class="text-[11px] font-medium text-zinc-500 block mb-1">${game.platform}</span>
+              <h3 onclick="openModal('${game.id}')" class="text-base font-bold text-white group-hover:text-zinc-200 cursor-pointer">
+                ${game.title}
+              </h3>
+              <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
+                ${game.tagline}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-3 border-t border-matte-border/70 flex items-center justify-between gap-2">
+            <span class="text-base font-extrabold text-white">${formatPrice(game.price)}</span>
+            <button
+              onclick="addToCart('${game.id}')"
+              class="px-3.5 py-2 rounded-xl bg-matte-elevated hover:bg-macaw-red text-zinc-100 hover:text-white border border-matte-border hover:border-macaw-red text-xs font-bold transition-colors cursor-pointer"
+            >
+              Adicionar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================
+    // MODAL DE DETALHES & GAVETA DO CARRINHO
+    // =========================================================
+    function openModal(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+
+      const modal = document.getElementById('detailModal');
+      const body = document.getElementById('detailModalBody');
+
+      body.innerHTML = `
+        <div class="aspect-[16/8] w-full bg-matte-bg overflow-hidden">
+          ${renderGameMedia(game.cardImage, game.title, game.artStyle, false)}
+        </div>
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-matte-elevated text-zinc-300 border border-matte-border">
+              ${game.genre} • ${game.platform}
+            </span>
+            <span class="text-2xl font-black text-white">${formatPrice(game.price)}</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-white">${game.title}</h2>
+          <p class="text-sm text-zinc-300 leading-relaxed">${game.description}</p>
+          <div class="pt-3 flex justify-end gap-3">
+            <button
+              onclick="addToCart('${game.id}'); closeModal(); openCart();"
+              class="px-5 py-3 rounded-xl bg-macaw-red hover:bg-macaw-redHover text-white font-bold text-sm transition-colors cursor-pointer"
+            >
+              Adicionar ao Carrinho • ${formatPrice(game.price)}
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addToCart(gameId) {
+      const item = cart.find(i => i.id === gameId);
+      if (item) {
+        item.qty += 1;
+      } else {
+        cart.push({ id: gameId, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function removeFromCart(gameId) {
+      cart = cart.filter(i => i.id !== gameId);
+      updateCartUI();
+    }
+
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => {
+        const game = GAMES.find(g => g.id === item.id);
+        return sum + (game ? game.price * item.qty : 0);
+      }, 0);
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+
+      const list = document.getElementById('cartItemsList');
+      const footer = document.getElementById('cartFooterArea');
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="text-zinc-300 font-semibold">Seu carrinho está vazio</p>
+            <p class="text-xs text-zinc-500 mt-1">Escolha um jogo na vitrine para começar.</p>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="closeCart()" class="w-full py-3 rounded-xl bg-matte-elevated text-zinc-200 font-semibold text-sm border border-matte-border cursor-pointer">
+            Continuar explorando
+          </button>
+        `;
+        return;
+      }
+
+      const subtotal = getCartSubtotal();
+      list.innerHTML = `<div class="space-y-3">` + cart.map(item => {
+        const game = GAMES.find(g => g.id === item.id);
+        return `
+          <div class="p-3.5 rounded-xl bg-matte-bg border border-matte-border flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h4 class="text-sm font-bold text-white truncate">${game.title}</h4>
+              <span class="text-xs text-zinc-400">${formatPrice(game.price)} ${item.qty > 1 ? `× ${item.qty}` : ''}</span>
+            </div>
+            <button
+              onclick="removeFromCart('${game.id}')"
+              class="text-xs font-semibold text-zinc-500 hover:text-macaw-red transition-colors cursor-pointer"
+            >
+              Remover
+            </button>
+          </div>
+        `;
+      }).join('') + `</div>`;
+
+      footer.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-zinc-400">Total</span>
+            <span class="text-xl font-black text-white">${formatPrice(subtotal)}</span>
+          </div>
+          <button
+            onclick="openCheckoutModal()"
+            class="w-full py-3 rounded-xl bg-macaw-red hover:bg-macaw-redHover text-white font-bold text-sm transition-colors cursor-pointer"
+          >
+            Prosseguir para Pagamento
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // CHECKOUT PIX (ABRE A JANELA E CONECTA AO SERVER.JS)
+    // =========================================================
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      closeCart();
+      renderCheckoutForm();
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      if (verificadorPix) clearInterval(verificadorPix);
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCheckoutForm() {
+      const body = document.getElementById('checkoutModalBody');
+      const total = getCartSubtotal();
+
+      const itemsSummary = cart.map(item => {
+        const game = GAMES.find(g => g.id === item.id);
+        return `
+          <div class="flex items-center justify-between text-xs text-zinc-300">
+            <span>${game.title} ${item.qty > 1 ? `(×${item.qty})` : ''}</span>
+            <span class="font-semibold">${formatPrice(game.price * item.qty)}</span>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <form onsubmit="gerarPixReal(event)" class="space-y-5">
+          <div class="p-4 bg-matte-bg border border-matte-border space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Resumo do Pedido</div>
+            <div class="space-y-1.5 max-h-28 overflow-y-auto pr-1">${itemsSummary}</div>
+            <div class="pt-2 border-t border-matte-border flex items-center justify-between">
+              <span class="text-xs font-semibold text-zinc-400">Total via Pix</span>
+              <span class="text-lg font-black text-white">${formatPrice(total)}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Seu Nome</label>
+              <input type="text" required placeholder="Ex: Lucas Silva"
+                class="w-full bg-matte-bg border border-matte-border focus:border-zinc-500 px-3 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">E-mail</label>
+              <input id="buyerEmail" type="email" required placeholder="voce@email.com"
+                class="w-full bg-matte-bg border border-matte-border focus:border-zinc-500 px-3 py-2.5 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 bg-macaw-red hover:bg-macaw-redHover text-white font-bold text-sm transition-colors cursor-pointer">
+            Gerar QR Code Pix • ${formatPrice(total)}
+          </button>
+        </form>
+      `;
+    }
+
+    let currentBuyerEmail = '';
+
+    async function gerarPixReal(event) {
+      event.preventDefault();
+      const email = document.getElementById('buyerEmail').value;
+      currentBuyerEmail = email;
+      const total = getCartSubtotal();
+      const body = document.getElementById('checkoutModalBody');
+      lastPurchasedGames = cart.map(item => GAMES.find(g => g.id === item.id)).filter(Boolean);
+
+      body.innerHTML = `
+        <div class="py-10 text-center space-y-3">
+          <div class="w-10 h-10 border-4 border-matte-border border-t-macaw-red rounded-full animate-spin mx-auto"></div>
+          <p class="text-sm font-bold text-white">Gerando cobrança Pix no Mercado Pago...</p>
+        </div>
+      `;
+
+      try {
+        const resposta = await fetch('http://localhost:3000/criar-pix', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            valor: total,
+            email: email,
+            descricao: 'Jogos Digitais - STAND'
+          })
+        });
+
+        const dados = await resposta.json();
+
+        body.innerHTML = `
+          <div class="space-y-4 text-center">
+            <p class="text-sm font-bold text-white">Escaneie o QR Code Pix para pagar ${formatPrice(total)}</p>
+            <img src="data:image/png;base64,${dados.qrCodeBase64}" alt="QR Code Pix" class="w-48 h-48 mx-auto bg-white p-2" />
+            <div class="flex items-center gap-2">
+              <input id="pixCopyInput" type="text" readonly value="${dados.copiaECola}"
+                class="w-full bg-matte-bg border border-matte-border px-3 py-2 text-xs text-zinc-300" />
+              <button type="button" onclick="copyPixCode()" id="copyPixBtn"
+                class="px-4 py-2 bg-macaw-red text-white text-xs font-bold cursor-pointer shrink-0">
+                Copiar
+              </button>
+            </div>
+            <p class="text-xs text-zinc-400 animate-pulse">
+              Aguardando confirmação automática do seu banco...
+            </p>
+          </div>
+        `;
+
+        if (verificadorPix) clearInterval(verificadorPix);
+        verificadorPix = setInterval(async () => {
+          const check = await fetch(`http://localhost:3000/verificar-pagamento/${dados.idPagamento}`);
+          const resultado = await check.json();
+
+          if (resultado.status === 'approved') {
+            clearInterval(verificadorPix);
+            recordSale(currentBuyerEmail, cart);
+            cart = [];
+            updateCartUI();
+            renderDownloadSuccess();
+          }
+        }, 3000);
+      } catch (erro) {
+        body.innerHTML = `
+          <div class="p-4 bg-red-950/40 border border-red-700/50 text-center space-y-3">
+            <p class="text-xs text-red-300">
+              A janela do checkout está funcionando, mas o servidor <strong>server.js</strong> ainda não foi ligado na porta 3000.
+            </p>
+            <div class="flex justify-center gap-2">
+              <button onclick="renderCheckoutForm()" class="px-4 py-2 bg-matte-elevated text-white text-xs font-bold cursor-pointer">Voltar</button>
+              <button onclick="simularAprovacaoTeste()" class="px-4 py-2 bg-macaw-red text-white text-xs font-bold cursor-pointer">Testar Tela de Download</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function simularAprovacaoTeste() {
+      recordSale(currentBuyerEmail || 'teste@stand.com', cart);
+      cart = [];
+      updateCartUI();
+      renderDownloadSuccess();
+    }
+
+    function renderDownloadSuccess() {
+      const body = document.getElementById('checkoutModalBody');
+      const downloadsHtml = lastPurchasedGames.map(game => `
+        <div class="p-3.5 bg-matte-bg border border-matte-border flex items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-bold text-white">${game.title}</h4>
+            <span class="text-[11px] text-zinc-400">Instalador Windows • Licença Vitalícia</span>
+          </div>
+          <button type="button" onclick="triggerGameDownload('${game.id}')"
+            class="px-3.5 py-2 bg-macaw-red hover:bg-macaw-redHover text-white text-xs font-bold cursor-pointer shrink-0">
+            Baixar Agora
+          </button>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="space-y-5">
+          <div class="p-4 bg-emerald-950/40 border border-emerald-700/50 text-center space-y-1">
+            <p class="text-sm font-extrabold text-emerald-400">Pix Aprovado!</p>
+            <p class="text-xs text-zinc-300">Seus jogos estão liberados para download direto.</p>
+          </div>
+          <div class="space-y-2.5">${downloadsHtml}</div>
+          <div id="downloadFeedback" class="hidden p-3 bg-matte-bg border border-matte-border text-xs text-zinc-300 text-center"></div>
+          <button type="button" onclick="closeCheckoutModal()"
+            class="w-full py-3 bg-matte-elevated hover:bg-zinc-800 border border-matte-border text-zinc-200 font-semibold text-sm cursor-pointer">
+            Voltar para a Loja
+          </button>
+        </div>
+      `;
+    }
+
+    function copyPixCode() {
+      const input = document.getElementById('pixCopyInput');
+      const btn = document.getElementById('copyPixBtn');
+      if (!input) return;
+      input.select();
+      document.execCommand('copy');
+      btn.textContent = 'Copiado!';
+      setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
+    }
+
+    // Dispara o download real usando o link configurado em downloadUrl de cada jogo
+    function triggerGameDownload(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      const feedback = document.getElementById('downloadFeedback');
+      if (!game) return;
+
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        feedback.textContent = `Iniciando download de "${game.title}"...`;
+      }
+
+      // Cria um link temporário invisível para baixar o arquivo diretamente
+      const link = document.createElement('a');
+      link.href = game.downloadUrl;
+      link.setAttribute('download', `${game.id}.zip`);
+      link.target = '_blank';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function copyPixCode() {
+      const input = document.getElementById('pixCopyInput');
+      const btn = document.getElementById('copyPixBtn');
+      if (!input) return;
+      input.select();
+      document.execCommand('copy');
+      btn.textContent = 'Copiado!';
+      setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
+    }
+
+    function triggerGameDownload(gameTitle) {
+      const feedback = document.getElementById('downloadFeedback');
+      if (!feedback) return;
+      feedback.classList.remove('hidden');
+      feedback.textContent = `Iniciando download de "${gameTitle}"...`;
+    }
+
+    // =========================================================
+    // PAINEL ADMINISTRATIVO: RELATÓRIO DE VENDAS E GÊNEROS
+    // =========================================================
+    function openAdminModal() {
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (!isAdminAuthenticated) {
+        renderAdminLogin();
+      } else {
+        renderAdminDashboard();
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('adminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderAdminLogin() {
+      const body = document.getElementById('adminModalBody');
+      body.innerHTML = `
+        <form onsubmit="checkAdminPin(event)" class="max-w-sm mx-auto py-8 space-y-4 text-center">
+          <h4 class="text-lg font-bold text-white">Acesso Restrito ao Administrador</h4>
+          <p class="text-xs text-zinc-400">Digite a senha do painel para ver o faturamento e os gêneros mais vendidos (padrão: <strong>1234</strong>).</p>
+          <input id="adminPinInput" type="password" required placeholder="Senha"
+            class="w-full bg-matte-bg border border-matte-border focus:border-zinc-500 px-4 py-3 text-center text-base tracking-widest text-white outline-none" />
+          <p id="adminPinError" class="hidden text-xs text-macaw-red font-semibold">Senha incorreta.</p>
+          <button type="submit" class="w-full py-3 bg-macaw-red hover:bg-macaw-redHover text-white font-bold text-sm cursor-pointer">
+            Entrar no Painel
+          </button>
+        </form>
+      `;
+    }
+
+    function checkAdminPin(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPinInput').value;
+      if (input === ADMIN_PIN) {
+        isAdminAuthenticated = true;
+        renderAdminDashboard();
+      } else {
+        document.getElementById('adminPinError').classList.remove('hidden');
+      }
+    }
+
+    function clearSalesHistory() {
+      localStorage.setItem('stand_sales_history', JSON.stringify([]));
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const body = document.getElementById('adminModalBody');
+      const sales = getSalesHistory();
+
+      let totalRevenue = 0;
+      let totalGamesSold = 0;
+      const genreCounts = {};
+      const gameCounts = {};
+
+      sales.forEach(order => {
+        totalRevenue += order.total;
+        order.items.forEach(item => {
+          totalGamesSold += item.qty;
+          genreCounts[item.genre] = (genreCounts[item.genre] || 0) + item.qty;
+          gameCounts[item.title] = (gameCounts[item.title] || 0) + item.qty;
+        });
+      });
+
+      const sortedGenres = Object.entries(genreCounts).sort((a, b) => b[1] - a[1]);
+      const topGenre = sortedGenres.length > 0 ? sortedGenres[0][0] : 'Nenhum';
+
+      const sortedGames = Object.entries(gameCounts).sort((a, b) => b[1] - a[1]);
+      const topGame = sortedGames.length > 0 ? `${sortedGames[0][0]} (${sortedGames[0][1]}x)` : 'Nenhum';
+
+      const genreBarsHtml = sortedGenres.length > 0
+        ? sortedGenres.map(([genre, qty]) => {
+            const pct = Math.round((qty / totalGamesSold) * 100);
+            return `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-zinc-200">${genre}</span>
+                  <span class="text-zinc-400">${qty} ${qty === 1 ? 'jogo' : 'jogos'} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-matte-bg border border-matte-border overflow-hidden">
+                  <div class="h-full bg-macaw-red" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-xs text-zinc-500">Nenhuma venda registrada ainda.</p>`;
+
+      const ordersHtml = sales.length > 0
+        ? sales.map(order => `
+            <div class="p-3.5 bg-matte-bg border border-matte-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-white">${order.id}</span>
+                  <span class="text-zinc-500">• ${order.date}</span>
+                  <span class="text-zinc-400">• ${order.buyer}</span>
+                </div>
+                <p class="text-zinc-300 mt-1">
+                  ${order.items.map(i => `${i.title} [${i.genre}] (×${i.qty})`).join(', ')}
+                </p>
+              </div>
+              <span class="text-sm font-extrabold text-emerald-400 shrink-0">${formatPrice(order.total)}</span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-zinc-500 text-center py-6">Nenhuma venda concluída até o momento.</p>`;
+
+      body.innerHTML = `
+        <div class="space-y-6">
+          <!-- Cards de Resumo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 bg-matte-bg border border-matte-border">
+              <span class="text-[11px] font-semibold uppercase text-zinc-500">Faturamento Total</span>
+              <p class="text-2xl font-black text-emerald-400 mt-1">${formatPrice(totalRevenue)}</p>
+            </div>
+            <div class="p-4 bg-matte-bg border border-matte-border">
+              <span class="text-[11px] font-semibold uppercase text-zinc-500">Jogos Vendidos</span>
+              <p class="text-2xl font-black text-white mt-1">${totalGamesSold}</p>
+            </div>
+            <div class="p-4 bg-matte-bg border border-matte-border">
+              <span class="text-[11px] font-semibold uppercase text-zinc-500">Gênero Mais Vendido</span>
+              <p class="text-lg font-black text-macaw-red mt-1 truncate">${topGenre}</p>
+            </div>
+            <div class="p-4 bg-matte-bg border border-matte-border">
+              <span class="text-[11px] font-semibold uppercase text-zinc-500">Jogo Campeão</span>
+              <p class="text-sm font-extrabold text-white mt-2 truncate">${topGame}</p>
+            </div>
+          </div>
+
+          <!-- Gráfico de Barras por Gênero -->
+          <div class="p-5 bg-matte-elevated/40 border border-matte-border space-y-4">
+            <h4 class="text-sm font-bold text-white">Vendas por Gênero</h4>
+            <div class="space-y-3">${genreBarsHtml}</div>
+          </div>
+
+          <!-- Histórico de Pedidos -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-white">Histórico de Vendas (${sales.length})</h4>
+              <button onclick="clearSalesHistory()" class="text-xs text-zinc-500 hover:text-macaw-red cursor-pointer">
+                Zerar histórico
+              </button>
+            </div>
+            <div class="space-y-2 max-h-60 overflow-y-auto pr-1">${ordersHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openCart() {
+      const backdrop = document.getElementById('cartBackdrop');
+      const panel = document.getElementById('cartPanel');
+      updateCartUI();
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
+    }
+
+    function closeCart() {
+      const backdrop = document.getElementById('cartBackdrop');
+      const panel = document.getElementById('cartPanel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 280);
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCarousel();
+      renderGamesGrid();
+      restartAutoSlide();
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        prevSlide();
+        restartAutoSlide();
+      });
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        nextSlide();
+        restartAutoSlide();
+      });
+
+      const bannerSection = document.getElementById('destaques');
+      bannerSection.addEventListener('mouseenter', () => clearInterval(slideInterval));
+      bannerSection.addEventListener('mouseleave', restartAutoSlide);
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGamesGrid();
+      });
+
+      document.querySelectorAll('.genre-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.genre-btn').forEach(b => {
+            b.classList.remove('bg-white', 'text-matte-bg');
+            b.classList.add('bg-matte-surface', 'text-zinc-400', 'border', 'border-matte-border');
+          });
+          btn.classList.add('bg-white', 'text-matte-bg');
+          btn.classList.remove('bg-matte-surface', 'text-zinc-400', 'border', 'border-matte-border');
+          selectedGenre = btn.dataset.genre;
+          renderGamesGrid();
+        });
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'cartBackdrop') closeCart();
+      });
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeModal();
+      });
+      document.getElementById('checkoutModal').addEventListener('click', (e) => {
+        if (e.target.id === 'checkoutModal') closeCheckoutModal();
+      });
+      document.getElementById('adminModal').addEventListener('click', (e) => {
+        if (e.target.id === 'adminModal') closeAdminModal();
+      });
+
+      // Verifica se este navegador é o do administrador
+      checkAdminDeviceAccess();
+    });
+
+    // Libera o botão "Painel" somente no seu navegador ao acessar com ?admin=stand2026
+    function checkAdminDeviceAccess() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === 'stand2026') {
+        localStorage.setItem('stand_owner_device', 'true');
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      if (localStorage.getItem('stand_owner_device') === 'true') {
+        const adminBtn = document.getElementById('adminNavBtn');
+        if (adminBtn) {
+          adminBtn.classList.remove('hidden');
+          adminBtn.classList.add('flex');
+        }
+      }
+    }
+  </script>
+</body>
+</html>
